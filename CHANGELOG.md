@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.3] — 2026-06-09
+
 ### Fixed
+- Groq: cap token budget at 2 000 chars for AST context and retry on 413 context-overflow errors
 - pre-push hook: add `|| true` to `git log` call so `set -euo pipefail` doesn't abort the hook when the remote SHA is unknown to the local repo (e.g. force-pushing a freshly initialised repository)
 
 ## [0.6.2] — 2026-05-05
