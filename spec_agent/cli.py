@@ -94,7 +94,7 @@ if [[ "$REMOTE_SHA" =~ ^0+$ ]]; then
     REMOTE_SHA=$(git rev-list --max-parents=0 HEAD)
 fi
 
-COMMITS=$(git log "${REMOTE_SHA}..${LOCAL_SHA}" --format="%s" 2>/dev/null)
+COMMITS=$(git log "${REMOTE_SHA}..${LOCAL_SHA}" --format="%s" 2>/dev/null) || true
 
 # Write diff to a temp file to safely handle special characters
 DIFF_FILE=$(mktemp /tmp/spec-agent-diff.XXXXXX)
